@@ -1,0 +1,17 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+.DS_Store
+.pytest_cache/
+*.log
+*.wav
+*.aiff
+*.mp3
+*.db
+*.gguf
+*.safetensors
+secrets.json

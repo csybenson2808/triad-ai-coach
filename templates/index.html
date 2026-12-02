@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+ <meta charset="utf-8"/>
+ <meta content="width=device-width,initial-scale=1" name="viewport"/>
+ <title>
+  Triad AI Coach
+ </title>
+ <link href="/static/styles.css" rel="stylesheet"/>
+ <main>
+  <h1>
+   Triad AI Coach v1.0
+  </h1>
+  <p>
+   Hybrid conversational learning · three specialist coaches
+  </p>
+  <div class="coaches">
+   <button class="coach active" data-coach="business">
+    Business Strategy
+   </button>
+   <button class="coach" data-coach="ai">
+    AI Technical Knowledge
+   </button>
+   <button class="coach" data-coach="cloud">
+    Cloud Technical Knowledge
+   </button>
+  </div>
+  <div class="controls">
+   <select aria-label="Local model" id="model">
+   </select>
+   <button id="refresh">
+    Refresh models
+   </button>
+   <select aria-label="Learning mode" id="mode">
+    <option>
+     Learn
+    </option>
+    <option>
+     Quiz
+    </option>
+    <option>
+     Interview practice
+    </option>
+   </select>
+  </div>
+  <div class="controls">
+   <label>
+    Engine
+    <select id="engine">
+     <option value="local">
+      Local AI
+     </option>
+     <option value="cloud">
+      Cloud AI
+     </option>
+     <option value="hybrid">
+      Hybrid (automatic)
+     </option>
+    </select>
+   </label>
+   <select aria-label="Cloud provider" id="provider">
+    <option value="gemini">
+     Google Gemini
+    </option>
+    <option value="openai">
+     OpenAI
+    </option>
+    <option value="groq">
+     Groq
+    </option>
+   </select>
+   <input autocomplete="off" id="key" placeholder="Provider API key" type="password"/>
+   <input id="cloudmodel" list="cloudlist" placeholder="Cloud model ID"/>
+   <datalist id="cloudlist">
+   </datalist>
+   <button id="discover">
+    Discover models
+   </button>
+   <button id="testcloud">
+    Test API connection
+   </button>
+   <label>
+    <input id="fallback" type="checkbox"/>
+    Local fallback
+   </label>
+   <label>
+    <input disabled="" id="web" type="checkbox"/>
+    Web search
+   </label>
+  </div>
+  <small>
+   Cloud/Hybrid may send your transcript and recent coach history to the selected cloud provider and incur charges. Web search is available for supported Gemini and OpenAI models. Local fallback is only used for non-current, non-search requests. Key is not saved; local mode is default.
+  </small>
+  <div class="controls">
+   <button class="start" id="start">
+    Start conversation
+   </button>
+   <button disabled="" id="mute">
+    Mute
+   </button>
+   <button class="stop" disabled="" id="stop">
+    End session
+   </button>
+   <label>
+    Mic sensitivity
+    <input id="threshold" max="0.06" min="0.005" step="0.005" type="range" value="0.015"/>
+   </label>
+  </div>
+  <p id="status" role="status">
+   Ready
+  </p>
+  <div aria-live="polite" id="chat">
+  </div>
+  <form class="controls" id="form">
+   <input autocomplete="off" id="text" placeholder="Optional: type a question"/>
+   <button id="send">
+    Send
+   </button>
+  </form>
+  <small>
+   Voice turns end after about 1 second of silence. Microphone processing pauses during spoken feedback. English only; no interruption while the coach speaks.
+  </small>
+ </main>
+ <script src="/static/app.js">
+ </script>
+</html>
