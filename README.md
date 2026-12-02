@@ -2,6 +2,33 @@
 
 A local, voice-enabled learning prototype with three specialist coaches: Business Strategy, AI Technical Knowledge and Cloud Technical Knowledge. It explores multi-provider LLM inference, intent-based coach handovers and hands-free interaction.
 
+## Development approach
+
+Triad AI Coach is a personal learning and experimentation project, built to understand how large language models (LLMs) work in practice and how they can be integrated into a functioning AI application. The objective is to gain hands-on experience rather than develop an operational or enterprise-grade product.
+
+The project explores:
+
+- Running local LLMs through LM Studio and understanding their hardware requirements and limitations.
+- Connecting applications to cloud LLMs through APIs, including authentication, model discovery and inference.
+- Comparing local and cloud inference in terms of response quality, resource constraints, privacy and cost considerations.
+- Experimenting with system prompts, intent-based coach routing, voice processing and live web grounding.
+- Troubleshooting integration issues and understanding how individual AI components work together.
+
+The application was developed iteratively using AI-assisted coding, hands-on testing and troubleshooting. The emphasis is on learning by building, experimenting with different approaches and understanding the underlying technical decisions.
+
+### Development environment
+
+- **Device:** MacBook Air (Apple M5)
+- **Memory:** 24 GB unified memory
+- **Storage:** 512 GB SSD
+- **Operating system:** macOS
+- **Local inference:** LM Studio
+- **Cloud inference tested:** Google Gemini API
+
+The local hardware constraints motivated experimentation with cloud-based inference as an alternative to smaller on-device models. macOS is the functionally tested platform for v1.0; Windows and Linux have not been validated, and speech synthesis currently depends on macOS-native utilities.
+
+This release is an experimental prototype intended for personal learning, not a production deployment.
+
 ## Quick start (recommended: Gemini)
 
 You can try the app without installing a local LLM. A Google account and a Gemini API key are required for this option.
@@ -61,10 +88,3 @@ These tests use stubbed inference and validate routing control flow, not model c
 - Conversation history and API keys are held in browser page memory. Cloud requests send transcripts and relevant conversation history to the selected provider. The app binds to loopback and is not designed for public hosting.
 - This is a personal learning prototype, not a production service. No measured performance or accuracy claims are made.
 
-## Development approach
-
-The application was developed and functionally tested on a MacBook Air with an Apple M5 chip, 24 GB of unified memory and a 512 GB SSD, running macOS. This hardware was used to explore local LLM inference through LM Studio alongside cloud inference through the Gemini API, balancing model capability with local resource constraints.
-
-macOS is the validated development platform for v1.0. Windows and Linux have not been functionally tested, and the current speech synthesis implementation depends on macOS-native utilities.
-
-Developed iteratively using AI-assisted implementation, user-defined requirements, integration testing and troubleshooting. The v1.0 release separates application responsibilities and adds reproducible setup instructions and basic routing tests.
