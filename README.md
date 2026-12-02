@@ -63,4 +63,8 @@ These tests use stubbed inference and validate routing control flow, not model c
 
 ## Development approach
 
+The application was developed and functionally tested on a MacBook Air with an Apple M5 chip, 24 GB of unified memory and a 512 GB SSD, running macOS. This hardware was used to explore local LLM inference through LM Studio alongside cloud inference through the Gemini API, balancing model capability with local resource constraints.
+
+macOS is the validated development platform for v1.0. Windows and Linux have not been functionally tested, and the current speech synthesis implementation depends on macOS-native utilities.
+
 Developed iteratively using AI-assisted implementation, user-defined requirements, integration testing and troubleshooting. The v1.0 release separates application responsibilities and adds reproducible setup instructions and basic routing tests.
